@@ -7,90 +7,51 @@
 <meta name="author" content="April Albertine">
 <meta name="copyright" content="© 2026 April Albertine">
 <meta name="description" content="April Albertine — Islamic geometric pattern tools: the Girih Workbench and the Hankin Sketchpad.">
-<meta name="theme-color" content="#0f4a48">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111413" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <style>
-:root {
-  --bg: #f4f1e8; --panel: #fffdf7; --ink: #14221f; --muted: #556863; --rule: #d9d3c2;
-  --brand: #0f4a48; --brand-deep: #0a3837; --brand-ink: #f4efe2; --gold: #e0ac4a; --accent: #0f5e5a;
-  --display: "DM Sans", system-ui, sans-serif;
-  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0a1f1e; --panel: #102b2a; --ink: #e6efec; --muted: #9bb5af; --rule: #214340; --accent: #e0ac4a; color-scheme: dark } }
-:root[data-theme="dark"] { --bg: #0a1f1e; --panel: #102b2a; --ink: #e6efec; --muted: #9bb5af; --rule: #214340; --accent: #e0ac4a; color-scheme: dark }
+:root { --bg: #ffffff; --ink: #161a19; --muted: #6b7472; --rule: #e6e8e7; --accent: #0f5e5a; --font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111413; --ink: #e9ecea; --muted: #949c99; --rule: #262b29; --accent: #e0ac4a; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #111413; --ink: #e9ecea; --muted: #949c99; --rule: #262b29; --accent: #e0ac4a; color-scheme: dark }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--body); }
-a { color: inherit; }
-.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
-
-/* Masthead: the brand teal band with the compass-circles mark */
-.mast { background: var(--brand); color: var(--brand-ink); position: relative; overflow: hidden; }
-.mast .wrap { padding-top: 64px; padding-bottom: 56px; position: relative; z-index: 1; }
-.mast svg.rosette { position: absolute; right: -90px; top: 50%; transform: translateY(-50%); width: 420px; height: 420px; color: var(--gold); opacity: .22; z-index: 0; }
-.mark { width: 44px; height: 44px; color: var(--gold); display: block; margin-bottom: 22px; }
-h1 { font: 700 clamp(38px, 7vw, 60px)/1.05 var(--display); margin: 0; letter-spacing: -.02em; }
-.mast p { margin: 14px 0 0; max-width: 34ch; color: #b9d1cc; font-size: 18px; }
-
-main .wrap { padding-top: 48px; padding-bottom: 40px; }
-h2 { font: 500 13px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
-.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-@media (max-width: 720px) { .tools { grid-template-columns: minmax(0, 1fr); } .mast svg.rosette { width: 300px; height: 300px; right: -110px; } }
-.tool { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; text-decoration: none; transition: border-color .15s, transform .15s; }
-.tool:hover { border-color: var(--accent); transform: translateY(-2px); }
-.tool:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-.tool .pic { aspect-ratio: 16 / 10; background: #fbfcfb center / cover no-repeat; border-bottom: 1px solid var(--rule); }
-.tool .txt { padding: 18px 20px 20px; display: grid; gap: 6px; align-content: start; }
-.tool h3 { font: 700 24px/1.15 var(--display); margin: 0; letter-spacing: -.01em; }
-.tool p { margin: 0; color: var(--muted); font-size: 16px; }
-.tool .go { margin-top: 8px; font-weight: 600; color: var(--accent); font-size: 15px; }
-.also { margin: 26px 0 0; color: var(--muted); font-size: 16px; }
-.also a { color: var(--accent); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-
-footer .wrap { padding-top: 22px; padding-bottom: 36px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
-@media (prefers-reduced-motion: reduce) { .tool { transition: none; } .tool:hover { transform: none; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--font); }
+.page { max-width: 640px; margin: 0 auto; min-height: 100svh; display: flex; flex-direction: column;
+  padding: clamp(56px, 12vh, 120px) max(24px, env(safe-area-inset-right)) 32px max(24px, env(safe-area-inset-left)); }
+h1 { font-size: clamp(32px, 6vw, 40px); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; margin: 0; }
+.intro { margin: 10px 0 0; color: var(--muted); }
+ul { list-style: none; margin: 56px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+li { border-bottom: 1px solid var(--rule); }
+li a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 20px 0; text-decoration: none; color: inherit; }
+li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.t { grid-column: 1; grid-row: 1; font-weight: 500; }
+.d { grid-column: 1; grid-row: 2; color: var(--muted); font-size: 15px; }
+.arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--muted); transition: transform .15s, color .15s; }
+li a:hover .t, li a:hover .arrow { color: var(--accent); }
+li a:hover .arrow { transform: translateX(3px); }
+footer { margin-top: auto; padding-top: 72px; color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .arrow { transition: none; } li a:hover .arrow { transform: none; } }
 </style>
 </head>
 <body>
-<header class="mast">
-  <svg class="rosette" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="46" stroke-width="1.2"/><circle cx="50" cy="50" r="42" stroke-width=".6"/><g stroke-width=".9"><circle cx="71" cy="50" r="21"/><circle cx="64.8" cy="64.8" r="21"/><circle cx="50" cy="71" r="21"/><circle cx="35.2" cy="64.8" r="21"/><circle cx="29" cy="50" r="21"/><circle cx="35.2" cy="35.2" r="21"/><circle cx="50" cy="29" r="21"/><circle cx="64.8" cy="35.2" r="21"/></g></svg>
-  <div class="wrap">
-    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="42" stroke-width="6"/><g stroke-width="4.5"><circle cx="71" cy="50" r="21"/><circle cx="64.8" cy="64.8" r="21"/><circle cx="50" cy="71" r="21"/><circle cx="35.2" cy="64.8" r="21"/><circle cx="29" cy="50" r="21"/><circle cx="35.2" cy="35.2" r="21"/><circle cx="50" cy="29" r="21"/><circle cx="64.8" cy="35.2" r="21"/></g></svg>
+<div class="page">
+  <header>
     <h1>April Albertine</h1>
-    <p>Tools for drawing Islamic geometric patterns.</p>
-  </div>
-</header>
-
-<main>
-  <div class="wrap">
-    <h2>Pattern tools</h2>
-    <div class="tools">
-      <a class="tool" href="/girih/">
-        <div class="pic" style="background-image:url('/girih/guide/screen.jpg')" role="img" aria-label="The Girih Workbench with a design open"></div>
-        <div class="txt">
-          <h3>Girih Workbench</h3>
-          <p>Build a pattern step by step, by compass and straightedge, with symmetry, tiling, fills and interlaced bands.</p>
-          <span class="go">Open the Workbench →</span>
-        </div>
-      </a>
-      <a class="tool" href="/girih/sketchpad">
-        <div class="pic" style="background-image:url('sketchpad.jpg');background-size:contain" role="img" aria-label="A pattern drawn in the Hankin Sketchpad"></div>
-        <div class="txt">
-          <h3>Hankin Sketchpad</h3>
-          <p>Attach polygons edge to edge and watch Hankin’s polygons-in-contact method draw the pattern inside them.</p>
-          <span class="go">Open the Sketchpad →</span>
-        </div>
-      </a>
-    </div>
-    <p class="also">New to the Workbench? Start with the <a href="/girih/guide.html">user’s guide</a>.</p>
-  </div>
-</main>
-
-<footer><div class="wrap">© 2026 April Albertine</div></footer>
+    <p class="intro">Tools for drawing Islamic geometric patterns.</p>
+  </header>
+  <main>
+    <ul>
+      <li><a href="/girih/"><span class="t">Girih Workbench</span><span class="arrow" aria-hidden="true">→</span><span class="d">Build a pattern step by step, by compass and straightedge.</span></a></li>
+      <li><a href="/girih/sketchpad"><span class="t">Hankin Sketchpad</span><span class="arrow" aria-hidden="true">→</span><span class="d">Attach polygons and watch the pattern draw itself inside them.</span></a></li>
+      <li><a href="/girih/guide.html"><span class="t">User’s guide</span><span class="arrow" aria-hidden="true">→</span><span class="d">How to use the Workbench.</span></a></li>
+    </ul>
+  </main>
+  <footer>© 2026 April Albertine</footer>
+</div>
 
 <!-- Cloudflare Web Analytics -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "50d9bc3e88c848a8b19e14a31a857494"}'></script>
